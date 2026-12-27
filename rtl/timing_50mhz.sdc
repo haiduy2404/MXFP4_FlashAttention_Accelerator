@@ -1,0 +1,4 @@
+# Main FPGA clock - 50 MHz timing target
+create_clock -name FPGA_CLK1_50 -period 20.000 [get_ports {FPGA_CLK1_50}]
+
+derive_clock_uncertainty

@@ -1,0 +1,20 @@
+# Quartus output
+quartus/db/
+quartus/incremental_db/
+quartus/output_files/
+quartus/hps_isw_handoff/
+quartus/*.qws
+quartus/*.sopcinfo
+quartus/hps_sdram_p0_*
+quartus/c5_pin_model_dump.txt
+platform_designer/soc_system/
+platform_designer/.qsys_edit/
+platform_designer/*.sopcinfo
+
+# QuestaSim
+work/
+transcript
+*.wlf
+
+# draw.io backup
+.$*.bkp

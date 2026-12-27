@@ -1,0 +1,20 @@
+Fitter Status : Successful - Sun Dec 20 21:58:18 2026
+Quartus Prime Version : 20.1.0 Build 711 06/05/2020 SJ Lite Edition
+Revision Name : ai_acceleration
+Top-level Entity Name : ai_acceleration_top
+Family : Cyclone V
+Device : 5CSEBA6U23I7
+Timing Models : Final
+Logic utilization (in ALMs) : 28,166 / 41,910 ( 67 % )
+Total registers : 20806
+Total pins : 172 / 314 ( 55 % )
+Total virtual pins : 0
+Total block memory bits : 108,567 / 5,662,720 ( 2 % )
+Total RAM Blocks : 75 / 553 ( 14 % )
+Total DSP Blocks : 0 / 112 ( 0 % )
+Total HSSI RX PCSs : 0
+Total HSSI PMA RX Deserializers : 0
+Total HSSI TX PCSs : 0
+Total HSSI PMA TX Serializers : 0
+Total PLLs : 0 / 6 ( 0 % )
+Total DLLs : 1 / 4 ( 25 % )

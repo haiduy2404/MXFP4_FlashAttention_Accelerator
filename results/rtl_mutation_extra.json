@@ -1,0 +1,28 @@
+[
+ {
+  "name": "clear_before_drain",
+  "what": "Clear the error before the bus is empty",
+  "file": "rtl/top/ai_acceleration_top.sv",
+  "result": "KILLED",
+  "by": [
+   "early_clear"
+  ],
+  "detail": [
+   "PROTOCOL fault released before the bus drained, t=3990000",
+   "PROTOCOL fault released before the bus drained, t=97550000"
+  ]
+ },
+ {
+  "name": "no_bf16_fallback",
+  "what": "Remove the BF16 fallback path of delta",
+  "file": "rtl/control/attention_compute_datapath.sv",
+  "result": "KILLED",
+  "by": [
+   "corner"
+  ],
+  "detail": [
+   "wide_scale_3_3: {'vs_fp64': 0.4034261556276825, 'vs_bf16_emulation': 0.4029304029304029}",
+   "wide_scale_1_64: {'vs_fp64': 1.0956112432101968, 'vs_bf16_emulation': 1.1329755409934708}"
+  ]
+ }
+]

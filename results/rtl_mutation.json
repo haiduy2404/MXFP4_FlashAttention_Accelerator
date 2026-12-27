@@ -1,0 +1,271 @@
+[
+ {
+  "name": "max_tie_compare",
+  "what": "Max comparison when the exponents are equal",
+  "file": "rtl/control/attention_compute_datapath.sv",
+  "result": "KILLED",
+  "by": [
+   "data",
+   "fault"
+  ],
+  "detail": [
+   "FAIL B0015_s001_g0: 57 BF16 words differ",
+   "FAIL B0015_s001_g1: 139 BF16 words differ",
+   "FAIL after_fault_0: 110 BF16 words differ",
+   "FAIL after_fault_1: 1923 BF16 words differ"
+  ]
+ },
+ {
+  "name": "round_ties",
+  "what": "Ties-to-even rounding of the BF16 adder",
+  "file": "rtl/core_module/onlinesoftmax_score/bf16_add_sub.sv",
+  "result": "KILLED",
+  "by": [
+   "data",
+   "fault"
+  ],
+  "detail": [
+   "FAIL B0015_s001_g0: 313 BF16 words differ",
+   "FAIL B0015_s001_g1: 258 BF16 words differ",
+   "FAIL after_fault_0: 333 BF16 words differ",
+   "FAIL after_fault_1: 3930 BF16 words differ"
+  ]
+ },
+ {
+  "name": "sticky_lost",
+  "what": "Sticky bit when shifting the mantissa",
+  "file": "rtl/core_module/onlinesoftmax_score/bf16_add_sub.sv",
+  "result": "KILLED",
+  "by": [
+   "data",
+   "fault"
+  ],
+  "detail": [
+   "FAIL B0015_s001_g0: 19 BF16 words differ",
+   "FAIL B0015_s001_g1: 35 BF16 words differ",
+   "FAIL after_fault_0: 164 BF16 words differ",
+   "FAIL after_fault_1: 833 BF16 words differ"
+  ]
+ },
+ {
+  "name": "taylor_coeff",
+  "what": "Coefficient 1/120 off by 1 ULP",
+  "file": "rtl/core_module/onlinesoftmax_score/bf16_exp_taylor5.sv",
+  "result": "KILLED",
+  "by": [
+   "data",
+   "fault"
+  ],
+  "detail": [
+   "FAIL B0065_s001_g0: 3 BF16 words differ",
+   "FAIL B0065_s001_g1: 1 BF16 words differ",
+   "FAIL after_fault_0: 3 BF16 words differ",
+   "FAIL after_fault_1: 43 BF16 words differ"
+  ]
+ },
+ {
+  "name": "causal_off_by_one",
+  "what": "Causal mask short by one key",
+  "file": "rtl/control/attention_compute_datapath.sv",
+  "result": "KILLED",
+  "by": [
+   "data",
+   "fault"
+  ],
+  "detail": [
+   "FAIL B0015_s001_g0: 441 BF16 words differ",
+   "FAIL B0015_s001_g1: 366 BF16 words differ",
+   "FAIL after_fault_0: 315 BF16 words differ",
+   "FAIL after_fault_1: 6564 BF16 words differ"
+  ]
+ },
+ {
+  "name": "drop_q2",
+  "what": "Drop the residual part Q2",
+  "file": "rtl/core_module/product_score/dual_qk_score_add.sv",
+  "result": "KILLED",
+  "by": [
+   "data",
+   "fault"
+  ],
+  "detail": [
+   "FAIL B0015_s001_g0: 427 BF16 words differ",
+   "FAIL B0015_s001_g1: 401 BF16 words differ",
+   "FAIL after_fault_0: 383 BF16 words differ",
+   "FAIL after_fault_1: 6831 BF16 words differ"
+  ]
+ },
+ {
+  "name": "alpha_ignored",
+  "what": "Do not multiply the old O by alpha",
+  "file": "rtl/control/attention_compute_datapath.sv",
+  "result": "KILLED",
+  "by": [
+   "data",
+   "fault"
+  ],
+  "detail": [
+   "FAIL B0065_s001_g0: 128 BF16 words differ",
+   "FAIL B0065_s001_g1: 192 BF16 words differ",
+   "FAIL after_fault_0: 128 BF16 words differ",
+   "FAIL after_fault_2: 192 BF16 words differ"
+  ]
+ },
+ {
+  "name": "alpha_l_ignored",
+  "what": "Do not multiply the old L by alpha",
+  "file": "rtl/control/attention_compute_datapath.sv",
+  "result": "KILLED",
+  "by": [
+   "data",
+   "fault"
+  ],
+  "detail": [
+   "FAIL B0065_s001_g0: 127 BF16 words differ",
+   "FAIL B0065_s001_g1: 192 BF16 words differ",
+   "FAIL after_fault_0: 127 BF16 words differ",
+   "FAIL after_fault_2: 192 BF16 words differ"
+  ]
+ },
+ {
+  "name": "burst_4k",
+  "what": "Do not split bursts at the 4 KiB boundary",
+  "file": "rtl/memory_subsystem/avalon_dma_reader.sv",
+  "result": "KILLED",
+  "by": [
+   "data",
+   "fault"
+  ],
+  "detail": [
+   "PROTOCOL align/burst/4K addr=000a0fe0 bc=8",
+   "PROTOCOL align/burst/4K addr=000c0f20 bc=8",
+   "PROTOCOL align/burst/4K addr=000a0fe0 bc=8",
+   "PROTOCOL align/burst/4K addr=000a0fe0 bc=8"
+  ]
+ },
+ {
+  "name": "scale_lane",
+  "what": "Wrong scale lane when the address is not beat-aligned",
+  "file": "rtl/memory_subsystem/avalon_dma_reader.sv",
+  "result": "KILLED",
+  "by": [
+   "data",
+   "fault"
+  ],
+  "detail": [
+   "FAIL B0017_s000_g0: 5760 BF16 words differ",
+   "FAIL B0017_s000_g1: 5379 BF16 words differ",
+   "FAIL after_fault_1: 5379 BF16 words differ",
+   "FAIL after_fault_3: 5379 BF16 words differ"
+  ]
+ },
+ {
+  "name": "kv_bank",
+  "what": "Do not swap the K/V bank",
+  "file": "rtl/memory_subsystem/tile_scheduler.sv",
+  "result": "KILLED",
+  "by": [
+   "data",
+   "fault"
+  ],
+  "detail": [
+   "FAIL B0065_s001_g0: 219 BF16 words differ",
+   "FAIL B0065_s001_g1: 374 BF16 words differ",
+   "FAIL after_fault_0: 219 BF16 words differ",
+   "FAIL after_fault_2: 374 BF16 words differ"
+  ]
+ },
+ {
+  "name": "row_valid_stale",
+  "what": "Do not clear the row state at the first tile",
+  "file": "rtl/control/attention_compute_datapath.sv",
+  "result": "KILLED",
+  "by": [
+   "data",
+   "fault"
+  ],
+  "detail": [
+   "FAIL B0015_s001_g1: 325 BF16 words differ",
+   "FAIL B0065_s001_g0: 334 BF16 words differ",
+   "FAIL after_fault_1: 6340 BF16 words differ",
+   "FAIL after_fault_3: 6340 BF16 words differ"
+  ]
+ },
+ {
+  "name": "e2m1_decode",
+  "what": "Wrong E2M1 decode of codes 101/111",
+  "file": "rtl/core_module/product_score/e2m1_mul.sv",
+  "result": "KILLED",
+  "by": [
+   "data",
+   "fault"
+  ],
+  "detail": [
+   "FAIL B0015_s001_g0: 430 BF16 words differ",
+   "FAIL B0015_s001_g1: 441 BF16 words differ",
+   "FAIL after_fault_0: 383 BF16 words differ",
+   "FAIL after_fault_1: 6926 BF16 words differ"
+  ]
+ },
+ {
+  "name": "writer_beat",
+  "what": "Swap the beat order when writing O",
+  "file": "rtl/memory_subsystem/avalon_result_writer.sv",
+  "result": "KILLED",
+  "by": [
+   "data",
+   "fault"
+  ],
+  "detail": [
+   "FAIL B0015_s001_g0: 224 BF16 words differ",
+   "FAIL B0015_s001_g1: 224 BF16 words differ",
+   "FAIL after_fault_0: 218 BF16 words differ",
+   "FAIL after_fault_1: 3724 BF16 words differ"
+  ]
+ },
+ {
+  "name": "write_during_read",
+  "what": "Allow writes while reads are still pending",
+  "file": "rtl/top/ai_acceleration_top.sv",
+  "result": "KILLED",
+  "by": [
+   "data",
+   "fault"
+  ],
+  "detail": [
+   "PROTOCOL write while a read is outstanding",
+   "PROTOCOL write while a read is outstanding",
+   "PROTOCOL write while a read is outstanding",
+   "PROTOCOL write while a read is outstanding"
+  ]
+ },
+ {
+  "name": "clear_before_drain",
+  "what": "Clear the error before the bus is empty",
+  "file": "rtl/top/ai_acceleration_top.sv",
+  "result": "SURVIVED",
+  "by": [],
+  "detail": []
+ },
+ {
+  "name": "fault_not_aborting",
+  "what": "An error does not cancel the running job",
+  "file": "rtl/top/ai_acceleration_top.sv",
+  "result": "KILLED",
+  "by": [
+   "fault"
+  ],
+  "detail": [
+   "FAIL error_pulse_0: not recovered, STATUS=00000002",
+   "FAIL after_fault_0: not ready before job, STATUS=00000002"
+  ]
+ },
+ {
+  "name": "no_bf16_fallback",
+  "what": "Remove the BF16 fallback path of delta",
+  "file": "rtl/control/attention_compute_datapath.sv",
+  "result": "SURVIVED",
+  "by": [],
+  "detail": []
+ }
+]
